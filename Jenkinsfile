@@ -68,11 +68,14 @@ pipeline {
                 }
             }
         }
-        stage('Deploiement') {
-            steps {
-                sh 'docker compose -p projet up -d'
-            }
-        }
+        stage('Deploiement Kubernetes') {
+  	    steps {
+    		sh 'kubectl apply -f k8s/mysql.yaml'
+    		sh 'sed "s|IMAGE_BACK|$IMAGE_BACK:$TAG|" k8s/backend.yaml | kubectl apply -f -'
+    		sh 'sed "s|IMAGE_FRONT|$IMAGE_FRONT:$TAG|" k8s/frontend.yaml | kubectl apply -f -'
+    		sh 'kubectl rollout status deployment/backend --timeout=300s'
+  		}
+	}
     }
     post {
         always {
