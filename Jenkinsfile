@@ -38,11 +38,9 @@ pipeline {
         }
         stage('Quality Gate') {
             steps {
-/*                timeout(time: 10, unit: 'MINUTES') {
+                timeout(time: 10, unit: 'MINUTES') {
                     waitForQualityGate abortPipeline: true
                 }
-*/
-		echo 'Quality Gate ignoree temporairement pour demo K8s'
             }
         }
         stage('Archive') {
