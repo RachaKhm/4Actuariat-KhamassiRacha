@@ -1,0 +1,30 @@
+﻿server:
+  port: 8090
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: entreprise-service-entreprise
+          uri: lb://ENTREPRISE-SERVICE
+          predicates:
+            - Path=/entreprise/**
+        - id: entreprise-service-equipe
+          uri: lb://ENTREPRISE-SERVICE
+          predicates:
+            - Path=/equipe/**
+        - id: projet-service
+          uri: lb://PROJET-SERVICE
+          predicates:
+            - Path=/projet/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
